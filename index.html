@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Performance</title>
+<meta name="description" content="Football Performance: plataforma para futbolistas, entrenadores y clubes. Biblioteca de ejercicios, planificación semanal, registro de sesiones y análisis de la evolución del rendimiento.">
+<meta name="theme-color" content="#04140d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Football Performance · Entrena con inteligencia">
+<meta property="og:description" content="Planifica tus entrenamientos, registra tus sesiones y analiza tu evolución como futbolista o entrenador.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Football Performance","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"es","description":"Plataforma de entrenamiento, planificación y análisis del rendimiento en fútbol para jugadores, entrenadores y clubes.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Plan gratuito con funciones básicas"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.6M14.5 15.1l2.7 3.8M9.5 15.1l-2.7 3.8M8 10.4L3.7 8.8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-weight" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M3 12h4l2-3 3 6 2-3h3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 8M12 13l4 8M6 10l6-1 6 1"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 9l2 2M9 9l-2 2M15 14a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M9 15l4-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Football Performance, ir al inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a1c"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#3cf07f" stroke-width="2" opacity=".35"/><path d="M10 27l7-7 5 4 8-11" fill="none" stroke="#3cf07f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13h6v6" fill="none" stroke="#3cf07f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Football<small>Performance</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#entrenamientos">Entrenamientos</a>
+      <a href="#planificacion">Planificación</a>
+      <a href="#rendimiento">Rendimiento</a>
+      <a href="#entrenadores">Para entrenadores</a>
+      <a href="#nosotros">Sobre nosotros</a>
+    </nav>
+    <div class="auth" id="auth-box"></div>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido">
+<div id="landing">
+
+  <!-- 2. HERO -->
+  <section class="hero" id="inicio" aria-labelledby="hero-t">
+    <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#020a06"/><stop offset="1" stop-color="#0b2a1c"/></linearGradient>
+        <linearGradient id="beam" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eafff1" stop-opacity=".38"/><stop offset="1" stop-color="#eafff1" stop-opacity="0"/></linearGradient>
+        <linearGradient id="turf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0e3a23"/><stop offset="1" stop-color="#1b6a3c"/></linearGradient>
+        <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#04140d"/><stop offset=".42" stop-color="#04140d" stop-opacity=".85"/><stop offset=".62" stop-color="#04140d" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d9ffe6" stop-opacity=".8"/><stop offset="1" stop-color="#3cf07f" stop-opacity="0"/></radialGradient>
+        <pattern id="crowd" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2.6" fill="#163d2a"/><circle cx="11" cy="9" r="2.4" fill="#0f2e1f"/></pattern>
+        <g id="cone"><path d="M-9 0L-3 -26h6L9 0z" fill="#3cf07f"/><path d="M0 -26h3L9 0H0z" fill="#14a24c"/><rect x="-13" y="-2" width="26" height="4" rx="2" fill="#14a24c"/></g>
+      </defs>
+      <rect width="1440" height="760" fill="url(#sky)"/>
+      <!-- focos -->
+      <g>
+        <path d="M1328 96L760 470L1060 470z" fill="url(#beam)"/>
+        <path d="M1328 96L1180 470L1440 470L1440 300z" fill="url(#beam)" opacity=".7"/>
+        <rect x="1322" y="100" width="10" height="330" fill="#0a1f15"/>
+        <rect x="1276" y="62" width="104" height="52" rx="6" fill="#0a1f15"/>
+        <g fill="url(#glow)"><circle cx="1298" cy="78" r="22"/><circle cx="1328" cy="78" r="22"/><circle cx="1358" cy="78" r="22"/><circle cx="1298" cy="100" r="22"/><circle cx="1328" cy="100" r="22"/><circle cx="1358" cy="100" r="22"/></g>
+      </g>
+      <!-- grada -->
+      <path d="M0 360L1440 330V470H0z" fill="#081c12"/>
+      <path d="M0 372L1440 342V452H0z" fill="url(#crowd)" opacity=".9"/>
+      <rect x="0" y="452" width="1440" height="18" fill="#3cf07f" opacity=".14"/>
+      <!-- césped en perspectiva -->
+      <path d="M0 470H1440V760H0z" fill="url(#turf)"/>
+      <g fill="#ffffff" opacity=".045">
+        <path d="M120 470H300L80 760H-160z"/><path d="M480 470H660L560 760H320z"/><path d="M840 470H1020L1040 760H800z"/><path d="M1200 470H1380L1520 760H1280z"/>
+      </g>
+      <g fill="none" stroke="#e8fff0" stroke-opacity=".5" stroke-width="3">
+        <path d="M0 500H1440"/><ellipse cx="760" cy="600" rx="300" ry="60"/><path d="M760 470V760"/>
+      </g>
+      <!-- escalera de agilidad -->
+      <g stroke="#f2fff6" stroke-opacity=".75" stroke-width="4" fill="none" transform="translate(-20 0)">
+        <path d="M560 735L700 560M640 742L760 562"/>
+        <path d="M572 720H651M590 697H668M607 676H684M622 657H698M636 640H711M649 624H723M661 609H734M672 596H744M683 583H753M692 572H760"/>
+      </g>
+      <!-- conos -->
+      <use href="#cone" transform="translate(1150 530) scale(.7)"/>
+      <use href="#cone" transform="translate(1225 526) scale(.66)"/>
+      <use href="#cone" transform="translate(1300 522) scale(.62)"/>
+      <use href="#cone" transform="translate(1372 518) scale(.58)"/>
+      <!-- jugador -->
+      <g transform="translate(880 712) scale(1.5)">
+        <ellipse cx="18" cy="2" rx="96" ry="9" fill="#000" opacity=".35"/>
+        <!-- brazo trasero -->
+        <path d="M-12 -244L-58 -206L-48 -168" fill="none" stroke="#5e3a25" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- pierna de apoyo -->
+        <path d="M-8 -118L-28 -62L-16 -6" fill="none" stroke="#6e4630" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-26 -52L-16 -8" stroke="#3cf07f" stroke-width="21" stroke-linecap="round"/>
+        <ellipse cx="-4" cy="0" rx="22" ry="8" fill="#050807"/>
+        <!-- pantalón -->
+        <path d="M-26 -160L28 -158L38 -112L4 -104L-6 -116L-34 -108z" fill="#0b1510"/>
+        <!-- pierna de golpeo -->
+        <path d="M16 -122L60 -78L104 -66" fill="none" stroke="#7a4e36" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 -76L102 -66" stroke="#3cf07f" stroke-width="21" stroke-linecap="round"/>
+        <ellipse cx="118" cy="-63" rx="21" ry="9" transform="rotate(14 118 -63)" fill="#050807"/>
+        <!-- torso -->
+        <path d="M-26 -252Q4 -268 32 -252L30 -156Q2 -146 -26 -158z" fill="#f4f8f5"/>
+        <path d="M6 -260Q20 -258 32 -252L30 -156Q20 -152 8 -151z" fill="#c9d6ce"/>
+        <path d="M-22 -205H30" stroke="#14a24c" stroke-width="7"/>
+        <text x="-6" y="-176" font-family="Barlow Condensed, Arial" font-weight="800" font-size="30" fill="#0b2a1c">8</text>
+        <!-- brazo delantero -->
+        <path d="M22 -244L60 -214L88 -236" fill="none" stroke="#7a4e36" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 -244L44 -227" stroke="#f4f8f5" stroke-width="18" stroke-linecap="round"/>
+        <path d="M-12 -244L-30 -229" stroke="#e1e9e4" stroke-width="18" stroke-linecap="round"/>
+        <!-- cabeza -->
+        <rect x="-4" y="-276" width="14" height="18" rx="5" fill="#6e4630"/>
+        <circle cx="6" cy="-290" r="22" fill="#7a4e36"/>
+        <path d="M-16 -294Q-12 -316 8 -314Q28 -312 28 -296Q18 -306 2 -302Q-8 -300 -16 -294z" fill="#140c08"/>
+        <circle cx="20" cy="-290" r="2.6" fill="#140c08"/>
+        <!-- balón -->
+        <g transform="translate(150 -44)">
+          <circle r="19" fill="#ffffff"/>
+          <path d="M0 -7L6.7 -2.2L4.1 5.7H-4.1L-6.7 -2.2z" fill="#0b1510"/>
+          <path d="M0 -7V-19M6.7 -2.2L17 -6M4.1 5.7L11 15M-4.1 5.7L-11 15M-6.7 -2.2L-17 -6" stroke="#0b1510" stroke-width="1.6"/>
+          <path d="M8 -17A19 19 0 0 1 19 0" fill="none" stroke="#c9d6ce" stroke-width="5" opacity=".6"/>
+        </g>
+        <path d="M188 -60H240M196 -44H262M188 -28H232" stroke="#3cf07f" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <rect width="1440" height="760" fill="url(#fade)" class="hero-fade"/>
+    </svg>
+    <div class="copy">
+      <h1 id="hero-t">Lleva tu rendimiento futbolístico al <span>siguiente nivel</span></h1>
+      <p class="lead">Entrena con inteligencia, analiza tu evolución y alcanza tu mejor versión como futbolista.</p>
+      <div class="row">
+        <a class="btn primary" href="#registro">Empieza ahora</a>
+        <a class="btn ghost" href="#beneficios">Descubre la plataforma</a>
+      </div>
+      <p class="demo-note">¿Prefieres verla por dentro? <button class="link" type="button" data-demo-start="jugador">Entra en la cuenta demo</button> con datos de ejemplo.</p>
+    </div>
+    <aside class="hero-card" aria-label="Vista previa del panel con datos de demostración">
+      <div class="t">Carga de la semana pasada (UA)</div>
+      <div class="k" id="hero-k">–</div>
+      <div class="spark" id="hero-spark"></div>
+      <div class="t">Vista previa · datos de demostración</div>
+    </aside>
+  </section>
+
+  <!-- 3. BENEFICIOS -->
+  <section class="band light" id="beneficios" aria-labelledby="ben-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ben-t">Todo lo que necesitas para progresar, en un solo lugar</h2>
+        <p class="lead">Menos improvisación y más método: decide qué entrenar, regístralo en segundos y comprueba con datos si estás mejorando.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Mejora física y técnica</h3><p>Ejercicios explicados paso a paso, con objetivo, dificultad y duración.</p></div>
+        <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><h3>Entrenamientos organizados</h3><p>Planifica tu semana y crea sesiones a medida con la biblioteca.</p></div>
+        <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><h3>Controla tu evolución</h3><p>Minutos, esfuerzo y carga de cada semana, en gráficos claros.</p></div>
+        <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><h3>Fortalezas y mejoras</h3><p>Objetivos medibles y reparto por categorías para ver qué te falta trabajar.</p></div>
+        <div class="benefit"><svg class="ico" aria-hidden="true"><use href="#i-time"/></svg><h3>Ahorra tiempo</h3><p>Sesiones listas para usar y plantillas semanales en un clic.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ENTRENAMIENTOS -->
+  <section class="band" id="entrenamientos" aria-labelledby="ent-t" style="background:var(--black)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ent-t">Biblioteca de ejercicios por categorías</h2>
+        <div><p class="lead" id="ex-desc"></p><a class="btn ghost" href="#biblioteca">Abrir la biblioteca completa</a></div>
+      </div>
+      <div class="tabs" id="ex-tabs" role="tablist" aria-label="Categorías de ejercicios"></div>
+      <div class="grid g4" id="ex-grid" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- 5. PLANIFICACIÓN -->
+  <section class="band green" id="planificacion" aria-labelledby="pla-t">
+    <div class="wrap split">
+      <div>
+        <h2 id="pla-t">Tu semana de entrenamiento, bajo control</h2>
+        <p class="lead">Crea sesiones personalizadas con ejercicios de la biblioteca, colócalas en tu calendario semanal y márcalas como completadas al terminar.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Constructor de sesiones con duración calculada automáticamente.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Vista semanal para equilibrar técnica, físico y táctica.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Registro del esfuerzo percibido (RPE) y notas de cada sesión.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Plantillas semanales automáticas con Premium.</span></li>
+        </ul>
+        <a class="btn primary" href="#plan">Planificar mi semana</a>
+      </div>
+      <div>
+        <div class="week" id="demo-week" aria-label="Semana de ejemplo"></div>
+        <p class="preview-label">Semana de ejemplo · datos de demostración</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RENDIMIENTO -->
+  <section class="band light" id="rendimiento" aria-labelledby="ren-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ren-t">Datos que explican tu progreso</h2>
+        <div><p class="lead">Tu panel calcula la carga de entrenamiento (minutos × esfuerzo), muestra en qué has trabajado y sigue tus objetivos con cada nueva marca.</p><a class="btn dark" href="#panel">Ver mi panel</a></div>
+      </div>
+      <div class="kpis" id="demo-kpis" style="margin-bottom:28px"></div>
+      <div class="dash">
+        <div><h3>Carga semanal</h3><div class="fig" id="demo-chart"></div></div>
+        <div><h3>Minutos por categoría</h3><div id="demo-cats"></div></div>
+      </div>
+      <p class="preview-label">Jugador de ejemplo · datos de demostración generados automáticamente</p>
+    </div>
+  </section>
+
+  <!-- 7. ENTRENADORES -->
+  <section class="band deep" id="entrenadores" aria-labelledby="coa-t">
+    <div class="wrap split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div>
+        <h2 id="coa-t">Para entrenadores: todo el equipo en una pantalla</h2>
+        <p class="lead">Gestiona plantillas, planifica sesiones colectivas con ejercicios de la biblioteca y sigue la asistencia y la valoración de cada jugador.</p>
+        <div class="grid g2" style="margin:28px 0">
+          <div><h4>Organiza equipos</h4><p style="color:var(--muted-d)">Crea un equipo por categoría y mantén la plantilla al día.</p></div>
+          <div><h4>Gestiona jugadores</h4><p style="color:var(--muted-d)">Dorsal, posición, asistencia y valoración media.</p></div>
+          <div><h4>Planifica sesiones</h4><p style="color:var(--muted-d)">Sesiones de equipo con duración estimada y lista de ejercicios.</p></div>
+          <div><h4>Rendimiento colectivo e individual</h4><p style="color:var(--muted-d)">Asistencia del grupo, alertas y evolución por jugador.</p></div>
+        </div>
+        <div class="row"><a class="btn primary" href="#registro-entrenador">Crear cuenta de entrenador</a><button class="btn ghost" type="button" data-demo-start="entrenador">Ver demo de entrenador</button></div>
+      </div>
+      <div class="card dk">
+        <h3>Juvenil A <span class="badge lime">Ejemplo</span></h3>
+        <div class="scroll"><table class="roster"><thead><tr><th class="num">Dorsal</th><th>Jugador</th><th>Posición</th><th class="num">Asistencia</th><th class="num">Valoración</th></tr></thead><tbody id="demo-roster"></tbody></table></div>
+        <p class="preview-label">Plantilla ficticia · datos de demostración</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="band mist" id="planes" aria-labelledby="pln-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pln-t">Empieza gratis y crece cuando lo necesites</h2>
+        <p class="lead">Las funciones básicas son gratuitas. Premium añade análisis avanzados y planificación sin límites.</p>
+      </div>
+      <div id="plans-box"></div>
+      <p class="notice" style="margin-top:24px">Los pagos todavía no están integrados: Premium puede probarse en modo demostración sin coste ni datos bancarios. Los precios se publicarán antes del lanzamiento comercial.</p>
+    </div>
+  </section>
+
+  <!-- 8. TESTIMONIOS -->
+  <section class="band" id="testimonios" aria-labelledby="tes-t" style="background:var(--black)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tes-t">Lo que buscamos que digan nuestros usuarios</h2>
+        <p class="notice dk">Football Performance está en fase inicial y todavía no publica opiniones de clientes. Estas tarjetas son <b>ejemplos de demostración</b> que muestran cómo se verá esta sección; no corresponden a personas reales.</p>
+      </div>
+      <div class="grid g3">
+        <figure class="card dk quote" style="margin:0"><span class="badge demo">Ejemplo ilustrativo</span>
+          <blockquote>«Antes entrenaba por mi cuenta sin saber si avanzaba. Ahora veo mi carga de cada semana y mis tiempos de sprint bajando.»</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">J</span><span>Perfil de ejemplo: jugador juvenil, extremo</span></figcaption></figure>
+        <figure class="card dk quote" style="margin:0"><span class="badge demo">Ejemplo ilustrativo</span>
+          <blockquote>«Preparo las sesiones del equipo en la mitad de tiempo y paso lista desde el móvil al terminar.»</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">E</span><span>Perfil de ejemplo: entrenador de categoría cadete</span></figcaption></figure>
+        <figure class="card dk quote" style="margin:0"><span class="badge demo">Ejemplo ilustrativo</span>
+          <blockquote>«El ratio de carga me ayuda a decidir cuándo apretar y cuándo bajar el ritmo para evitar lesiones.»</blockquote>
+          <figcaption class="who"><span class="avatar" aria-hidden="true">P</span><span>Perfil de ejemplo: preparadora física</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SOBRE NOSOTROS + CONTACTO -->
+  <section class="band light" id="nosotros" aria-labelledby="nos-t">
+    <div class="wrap contact">
+      <div>
+        <h2 id="nos-t">Nuestra misión</h2>
+        <p class="lead">Ayudar a futbolistas y entrenadores a mejorar mediante planificación, tecnología y análisis deportivo, poniendo al alcance de cualquier jugador las herramientas que antes solo tenían los clubes profesionales.</p>
+        <div class="values">
+          <div><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><div><h4>Planificación</h4><p style="color:var(--muted)">Cada sesión con un propósito claro dentro de la semana.</p></div></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><div><h4>Tecnología</h4><p style="color:var(--muted)">Herramientas rápidas que funcionan en el móvil, en el campo.</p></div></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><div><h4>Análisis deportivo</h4><p style="color:var(--muted)">Métricas reconocidas en preparación física, explicadas sin tecnicismos.</p></div></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h4>Confianza</h4><p style="color:var(--muted)">Tus datos son tuyos: puedes exportarlos o borrarlos cuando quieras.</p></div></div>
+        </div>
+      </div>
+      <div id="contacto">
+        <div class="card" style="border-color:var(--line)">
+          <h3>Contacto</h3>
+          <p style="color:var(--muted)">¿Eres un club, una academia o tienes una propuesta? Escríbenos. <span id="contact-mail"></span></p>
+          <form class="form" id="f-contact" novalidate>
+            <div class="two">
+              <div class="field"><label for="c-name">Nombre</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="60"><span class="err" data-err="name"></span></div>
+              <div class="field"><label for="c-email">Correo electrónico</label><input id="c-email" name="email" type="email" autocomplete="email"><span class="err" data-err="email"></span></div>
+            </div>
+            <div class="field"><label for="c-prof">Soy</label><select id="c-prof" name="profile"><option>Jugador/a</option><option>Entrenador/a</option><option>Preparador/a físico</option><option>Club o academia</option><option>Otro</option></select></div>
+            <div class="field"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="message" maxlength="1000"></textarea><span class="err" data-err="message"></span></div>
+            <label class="check"><input type="checkbox" name="consent" id="c-consent"> <span>Acepto la <a href="#privacidad">política de privacidad</a> para que se trate mi consulta.</span></label>
+            <span class="err" data-err="consent"></span>
+            <button class="btn dark" type="submit">Enviar mensaje</button>
+          </form>
+          <div class="form-ok" id="contact-ok" hidden tabindex="-1" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="band green" aria-labelledby="cta-t">
+    <div class="wrap row" style="justify-content:space-between;gap:24px">
+      <div><h2 id="cta-t" style="margin:0">Tu próxima sesión empieza aquí</h2><p class="lead" style="margin:8px 0 0">Crea tu cuenta gratuita y planifica tu primera semana en minutos.</p></div>
+      <div class="row"><a class="btn primary" href="#registro">Empieza ahora</a><a class="btn ghost" href="#biblioteca">Ver ejercicios</a></div>
+    </div>
+  </section>
+</div>
+
+<div id="app" class="app" hidden></div>
+</main>
+
+<!-- 10. PIE -->
+<footer class="foot">
+  <div class="cols wrap">
+    <div>
+      <a class="brand" href="#inicio" style="margin-bottom:14px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a1c"/><path d="M10 27l7-7 5 4 8-11" fill="none" stroke="#3cf07f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13h6v6" fill="none" stroke="#3cf07f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Football<small>Performance</small></span></a>
+      <p>Entrenamiento, planificación y análisis del rendimiento para jugadores, entrenadores y clubes.</p>
+      <p style="font-size:14px">Redes sociales: perfiles en preparación.</p>
+      <div class="social" aria-label="Redes sociales próximamente"><span>Instagram</span><span>YouTube</span><span>X</span><span>TikTok</span></div>
+    </div>
+    <div><h4>Plataforma</h4><ul>
+      <li><a href="#entrenamientos">Entrenamientos</a></li><li><a href="#planificacion">Planificación</a></li><li><a href="#rendimiento">Rendimiento</a></li>
+      <li><a href="#entrenadores">Para entrenadores</a></li><li><a href="#planes">Planes</a></li><li><a href="#biblioteca">Biblioteca de ejercicios</a></li></ul></div>
+    <div><h4>Cuenta</h4><ul>
+      <li><a href="#registro">Registrarse</a></li><li><a href="#acceso">Iniciar sesión</a></li><li><a href="#panel">Mi panel</a></li><li><a href="#perfil">Mi perfil</a></li></ul></div>
+    <div><h4>Compañía</h4><ul>
+      <li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#testimonios">Testimonios</a></li><li><a href="#contacto">Contacto</a></li>
+      <li><a href="#privacidad">Privacidad</a></li><li><a href="#condiciones">Condiciones de uso</a></li></ul></div>
+  </div>
+  <div class="legal wrap"><span>© <span id="year">2026</span> Football Performance. Versión inicial.</span><span><a href="#privacidad">Política de privacidad</a> · <a href="#condiciones">Condiciones de uso</a></span></div>
+</footer>
+
+<dialog id="modal"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/store.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
