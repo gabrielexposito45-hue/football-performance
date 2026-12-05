@@ -9,7 +9,13 @@ registro de sesiones, objetivos, panel de rendimiento y panel de entrenador. HTM
 python3 -m http.server 8000
 ```
 
-Abre http://localhost:8000. Cualquier hosting estático sirve (Netlify, Vercel, GitHub Pages, S3…).
+Abre http://localhost:8000.
+
+## Publicación
+
+Web pública: https://gabrielexposito45-hue.github.io/football-performance/ (GitHub Pages, rama `main`, carpeta raíz).
+Cada cambio subido a `main` se publica solo en 1–2 minutos. Si se cambia de dirección o se añade un dominio propio,
+actualiza la URL en `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt` y `sitemap.xml`.
 
 ## Estructura
 
